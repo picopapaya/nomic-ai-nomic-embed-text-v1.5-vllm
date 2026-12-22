@@ -79,4 +79,8 @@ Start every text with a task prefix. The model needs it, and the server does not
 
 ## License
 
-The model weights are Apache 2.0, by Nomic AI. vLLM is Apache 2.0.
+The files in this repository are MIT. See [LICENSE](LICENSE). That license does not cover the parts made by others:
+
+- **Model weights:** [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), by [Nomic AI](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5). The image does not contain them. The server downloads them from Hugging Face, unchanged, when it first starts.
+- **vLLM:** Apache 2.0.
+- **Base image** (`nvcr.io/nvidia/vllm`): NVIDIA's own license terms.
