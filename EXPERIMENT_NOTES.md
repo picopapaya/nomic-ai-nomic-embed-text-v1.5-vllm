@@ -27,3 +27,7 @@ Speed, ~206 tokens per text, client inside the vLLM container, second pass:
 | hermes-embed | 4 | 1 | 7.4 | 533 ms |
 
 The CPU rows are one short pass (20 to 30 requests). GPU memory: 2.6 GiB.
+
+Vector length: vLLM returned unscaled vectors with only `pooling_type: MEAN`.
+With `use_activation: true` the length is 1.0, the same as hermes-embed, and the
+cosine results above did not change. The speed table was measured before this fix.
