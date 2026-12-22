@@ -1,0 +1,41 @@
+# nomic-embed-text-v1.5 served by vLLM on GB10 / DGX Spark.
+# No host port: clients reach it on the llm-net network as
+# http://nomic-ai-nomic-embed-text-v1.5-vllm:8000/v1
+#   docker compose up --build -d
+services:
+  nomic-ai-nomic-embed-text-v1.5-vllm:
+    build:
+      context: .
+      platforms:
+        - linux/arm64
+    image: nomic-ai-nomic-embed-text-v1.5-vllm
+    container_name: nomic-ai-nomic-embed-text-v1.5-vllm
+    restart: unless-stopped
+    ipc: host
+    shm_size: "32gb"
+    environment:
+      HF_TOKEN: "${HF_TOKEN:-}"   # optional — model is not gated
+      GPU_MEMORY_UTILIZATION: "${GPU_MEMORY_UTILIZATION:-0.05}"
+      MAX_MODEL_LEN: "${MAX_MODEL_LEN:-2048}"
+      MAX_NUM_SEQS: "${MAX_NUM_SEQS:-256}"
+      MAX_NUM_BATCHED_TOKENS: "${MAX_NUM_BATCHED_TOKENS:-32768}"
+      EXTRA_ARGS: "${EXTRA_ARGS:-}"
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    networks:
+      - llm-net
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  hf-cache:
+
+networks:
+  llm-net:
+    external: true
+    name: llm-net
