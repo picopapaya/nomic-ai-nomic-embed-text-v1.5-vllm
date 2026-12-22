@@ -35,7 +35,7 @@ These define what this image is, not how it's tuned.
 | `SERVED_MODEL_NAME` | `nomic-embed-text-v1.5` | The model name clients put in API requests. |
 | `DTYPE` | `float16` | The number format of the weights on the GPU. |
 | `PORT` | `8000` | The port inside `llm-net`. |
-| `--pooler-config` | `MEAN` | The pooling the model was trained with. |
+| `--pooler-config` | `MEAN`, `use_activation: true` | Mean pooling, as the model was trained, with each vector scaled to length 1. |
 
 ### Tunable via `.env`
 

@@ -13,6 +13,7 @@ echo "    max-model-len=${MAX_MODEL_LEN}  max-seqs=${MAX_NUM_SEQS}  max-batched-
 [[ -n "${HF_TOKEN:-}" ]] || unset HF_TOKEN
 
 # MEAN pooling is what the model was trained with (1_Pooling/config.json).
+# use_activation scales each vector to length 1; vLLM turns it off for this model by default.
 # shellcheck disable=SC2086
 exec vllm serve "${MODEL_ID}" \
   --revision "${MODEL_REVISION}" \
@@ -22,7 +23,7 @@ exec vllm serve "${MODEL_ID}" \
   --port "${PORT}" \
   --runner pooling \
   --convert embed \
-  --pooler-config '{"pooling_type": "MEAN"}' \
+  --pooler-config '{"pooling_type": "MEAN", "use_activation": true}' \
   --dtype "${DTYPE}" \
   --gpu-memory-utilization "${GPU_MEMORY_UTILIZATION}" \
   --max-model-len "${MAX_MODEL_LEN}" \
