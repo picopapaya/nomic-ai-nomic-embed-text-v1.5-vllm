@@ -14,6 +14,9 @@ ENV MODEL_ID="nomic-ai/nomic-embed-text-v1.5" \
     EXTRA_ARGS="" \
     HF_HOME="/root/.cache/huggingface"
 
+# Faster JSON output for /v1/embeddings (vLLM warns when it is absent)
+RUN pip install --no-cache-dir orjson==3.13.0
+
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
